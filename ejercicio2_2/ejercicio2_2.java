@@ -2,7 +2,9 @@ import java.util.Scanner;
 
 class Planeta {
 
-    enum TipoPlaneta { GASEOSO, TERRESTRE, ENANO }
+    enum TipoPlaneta {
+        GASEOSO, TERRESTRE, ENANO
+    }
 
     private String nombre;
     private int cantidadSatelites;
@@ -13,8 +15,8 @@ class Planeta {
     private TipoPlaneta tipo;
     private boolean observableSimpleVista;
 
-    public Planeta(String nombre, int cantidadSatelites, double masa, double volumen, 
-                   int diametro, int distanciaMediaSol, TipoPlaneta tipo, boolean observable) {
+    public Planeta(String nombre, int cantidadSatelites, double masa, double volumen,
+            int diametro, int distanciaMediaSol, TipoPlaneta tipo, boolean observable) {
         this.nombre = nombre;
         this.cantidadSatelites = cantidadSatelites;
         this.masa = masa;
@@ -31,16 +33,17 @@ class Planeta {
         System.out.println("Cantidad de Satélites: " + cantidadSatelites);
         System.out.println("Masa: " + masa + " kg");
         System.out.println("Volumen: " + volumen + " km³");
-        System.out.println("Diámetro: " + diametro + " km");
+        System.out.println("Diametro: " + diametro + " km");
         System.out.println("Distancia Media al Sol: " + distanciaMediaSol + " millones de km");
         System.out.println("Tipo de Planeta: " + tipo);
         System.out.println("Observable a simple vista: " + (observableSimpleVista ? "Sí" : "No"));
         System.out.println("Densidad: " + calcularDensidad() + " kg/km³");
-        System.out.println("¿Es planeta exterior?: " + (esPlanetaExterior() ? "Sí" : "No"));
+        System.out.println("¿Es planeta exterior?: " + (esPlanetaExterior() ? "Si" : "No"));
     }
 
     public double calcularDensidad() {
-        if (volumen == 0) return 0;
+        if (volumen == 0)
+            return 0;
         return masa / volumen;
     }
 
@@ -73,10 +76,9 @@ class Planeta {
         System.out.print("Distancia media al sol (millones de km): ");
         int distancia = sc.nextInt();
 
-        // Manejo del Enum
         System.out.print("Tipo (1-GASEOSO, 2-TERRESTRE, 3-ENANO): ");
         int opcionTipo = sc.nextInt();
-        TipoPlaneta tipo = TipoPlaneta.TERRESTRE; // Valor por defecto
+        TipoPlaneta tipo = TipoPlaneta.TERRESTRE;
         switch (opcionTipo) {
             case 1 -> tipo = TipoPlaneta.GASEOSO;
             case 2 -> tipo = TipoPlaneta.TERRESTRE;
@@ -86,11 +88,9 @@ class Planeta {
         System.out.print("¿Es observable a simple vista? (true/false): ");
         boolean observable = sc.nextBoolean();
 
-        // Creación del objeto con los datos capturados
-        Planeta pUsuario = new Planeta(nombre, satelites, masa, volumen, 
-                                       diametro, distancia, tipo, observable);
+        Planeta pUsuario = new Planeta(nombre, satelites, masa, volumen,
+                diametro, distancia, tipo, observable);
 
-        // Mostrar resultados
         pUsuario.imprimir();
 
         sc.close();

@@ -45,7 +45,7 @@ class Automovil {
 
     public void acelerar(int incremento) {
         if (velocidadActual + incremento > velocidadMaxima) {
-            System.out.println("No se puede acelerar más allá de la velocidad máxima (" + velocidadMaxima + " km/h).");
+            System.out.println("No se puede acelerar mas allá de la velocidad maxima (" + velocidadMaxima + " km/h).");
         } else {
             velocidadActual += incremento;
         }
@@ -67,19 +67,19 @@ class Automovil {
     }
 
     public void mostrarAtributos() {
-        System.out.println("\n--- Datos del Automóvil Registrado ---");
+        System.out.println("\n--- Datos del Automovil Registrado ---");
         System.out.println("Marca: " + marca + " | Modelo: " + modelo);
         System.out.println("Motor: " + motor + " L | Combustible: " + combustible);
         System.out.println("Tipo: " + tipo + " | Puertas: " + numeroPuertas);
         System.out.println("Asientos: " + cantidadAsientos + " | Color: " + color);
-        System.out.println("Velocidad Máxima: " + velocidadMaxima + " km/h");
+        System.out.println("Velocidad Maxima: " + velocidadMaxima + " km/h");
         System.out.println("--------------------------------------");
     }
 
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
 
-        System.out.println("=== REGISTRO DE VEHÍCULO ===");
+        System.out.println("=== REGISTRO DE VEHICULO ===");
 
         System.out.print("Marca: ");
         String marca = sc.nextLine();
@@ -98,13 +98,13 @@ class Automovil {
         int opTipo = sc.nextInt();
         TipoAuto tAuto = TipoAuto.values()[Math.max(0, Math.min(opTipo - 1, 5))];
 
-        System.out.print("Número de puertas: ");
+        System.out.print("Numero de puertas: ");
         int puertas = sc.nextInt();
 
         System.out.print("Cantidad de asientos: ");
         int asientos = sc.nextInt();
 
-        System.out.print("Velocidad máxima (km/h): ");
+        System.out.print("Velocidad maxima (km/h): ");
         int vMax = sc.nextInt();
 
         System.out.println(
